@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Кристина Часовских | Мастер маникюра в Владикавказе </title>
+    
+    <!-- Современный шрифт с Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fcf9f7; /* Теплый молочный фон */
+            color: #3a2c27; /* Мягкий коричневый для текста */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ----- ШАПКА / НАВИГАЦИЯ ----- */
+        .navbar {
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eadcd6;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #2c1e18;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3a2c27;
+            font-weight: 400;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b28b7e;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #b28b7e;
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: #b28b7e !important;
+            font-weight: 500;
+        }
+
+        .btn-outline:hover {
+            background: #b28b7e;
+            color: white !important;
+        }
+
+        /* ----- ГЕРОЙ (ПЕРВЫЙ ЭКРАН) ----- */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+            padding: 40px 0;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+        }
+
+        .hero-image {
+            flex: 1 1 400px;
+            border-radius: 300px 300px 20px 300px;
+            overflow: hidden;
+            box-shadow: 20px 20px 40px rgba(0,0,0,0.05);
+            border: 8px solid white;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+            background: #e5d5cf; /* Цвет-заглушка, если нет фото */
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 58px;
+            line-height: 1.2;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #2c1e18;
+        }
+
+        .hero .subtitle {
+            font-size: 18px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            color: #8c6e62;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            background: #b28b7e;
+            color: white;
+            text-decoration: none;
+            padding: 16px 42px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 18px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(178, 139, 126, 0.2);
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #9a7568;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(178, 139, 126, 0.3);
+        }
+
+        /* ----- ЗАГОЛОВКИ СЕКЦИЙ ----- */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #8c6e62;
+            font-size: 18px;
+        }
+
+        /* ----- ПОРТФОЛИО ----- */
+        .portfolio {
+            padding: 80px 0;
+            background: white;
+            border-radius: 60px 60px 0 0;
+            margin-top: 40px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            border-radius: 30px;
+            overflow: hidden;
+            height: 350px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #dccbc4;
+        }
+
+        /* ----- УСЛУГИ И ЦЕНЫ ----- */
+        .services {
+            padding: 60px 0;
+        }
+
+        .price-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.02);
+            border: 1px solid #f3edea;
+        }
+
+        .price-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .price {
+            font-size: 38px;
+            font-weight: 300;
+            color: #b28b7e;
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 18px;
+            color: #8c6e62;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .price-card li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e5d5cf;
+        }
+
+        .btn-book {
+            background: none;
+            border: 1.5px solid #b28b7e;
+            color: #b28b7e;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-book:hover {
+            background: #b28b7e;
+            color: white;
+        }
+
+        /* ----- О МАСТЕРЕ ----- */
+        .about {
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1 1 300px;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        .about-image {
+            flex: 1 1 300px;
+            border-radius: 40px;
+            overflow: hidden;
+            height: 450px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #dccbc4;
+        }
+
+        /* ----- КОНТАКТЫ И ФУТЕР ----- */
+        .footer {
+            background: #2c1e18;
+            color: #eadcd6;
+            padding: 60px 0 30px;
+            border-radius: 60px 60px 0 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer p, .footer a {
+            color: #dccbc4;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #b28b7e;
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* ----- АДАПТИВ ПОД ТЕЛЕФОНЫ ----- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-links {
+                gap: 25px;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+            .hero-image {
+                border-radius: 200px 200px 20px 200px;
+            }
+            .hero-image img {
+                height: 400px;
+            }
+            .section-title h2 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Навигация -->
+        <nav class="navbar">
+            <div class="logo">Kristina NAILS</div>
+            <div class="nav-links">
+                <a href="#works">Работы</a>
+                <a href="#price">Услуги</a>
+                <a href="#about">Обо мне</a>
+                <a href="#contact" class="btn-outline">Записаться</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Главный экран -->
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="subtitle">✦ МАСТЕР МАНИКЮРА В Владикавказе ✦</div>
+                <h1>Кристина<br>Часовских</h1>
+                <p>Создаю стильный и ухоженный маникюр, который подчеркнёт вашу индивидуальность. Комфортная студия в центре.</p>
+                <!-- Кнопка ведет в WhatsApp (нужно заменить номер 79991234567 на свой) -->
+                <a href="https://wa.me/79991234567?text=Здравствуйте!%20Хочу%20записаться%20на%20маникюр" class="btn-primary" target="_blank">Записаться в WhatsApp</a>
+            </div>
+            <div class="hero-image">
+                <!-- Замените src на путь к вашему фото. Если фото нет, оставьте так - будет серая заглушка -->
+                <img src="images/master.jpg" alt="Кристина Часовских мастер маникюра" loading="lazy">
+            </div>
+        </section>
+    </div>
+
+    <!-- Портфолио -->
+    <section class="portfolio" id="works">
+        <div class="container">
+            <div class="section-title">
+                <h2>Мои работы</h2>
+                <p>Вдохновляйтесь и выбирайте свой идеальный дизайн</p>
+            </div>
+            <div class="gallery">
+                <!-- Замените изображения в папке images/works/ -->
+                <div class="gallery-item"><img src="images/work1.jpg" alt="Нюдовый маникюр" loading="lazy"></div>
+                <div class="gallery-item"><img src="images/work2.jpg" alt="Френч" loading="lazy"></div>
+                <div class="gallery-item"><img src="images/work3.jpg" alt="Дизайн с золотом" loading="lazy"></div>
+                <div class="gallery-item"><img src="images/work4.jpg" alt="Красный маникюр" loading="lazy"></div>
+                <div class="gallery-item"><img src="images/work5.jpg" alt="Нежный маникюр" loading="lazy"></div>
+                <div class="gallery-item"><img src="images/work6.jpg" alt="Педикюр" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги и цены -->
+    <div class="container" id="price">
+        <section class="services">
+            <div class="section-title">
+                <h2>Услуги и стоимость</h2>
+                <p>Прозрачные цены и качественные материалы</p>
+            </div>
+            <div class="price-list">
+                <div class="price-card">
+                    <h3>Маникюр с покрытием</h3>
+                    <div class="price">2500 <span>₽</span></div>
+                    <ul>
+                        <li>Снятие старого покрытия</li>
+                        <li>Обработка кутикулы</li>
+                        <li>Укрепление базой</li>
+                        <li>Однотонное покрытие</li>
+                    </ul>
+                    <a href="https://wa.me/79991234567?text=Хочу%20на%20маникюр" class="btn-book" target="_blank">Записаться</a>
+                </div>
+                <div class="price-card">
+                    <h3>Сложный дизайн</h3>
+                    <div class="price">3500 <span>₽</span></div>
+                    <ul>
+                        <li>Френч / Лунки</li>
+                        <li>Стемпинг / Слайдеры</li>
+                        <li>Втирка / Фольга</li>
+                        <li>Роспись (1-2 ногтя)</li>
+                    </ul>
+                    <a href="https://wa.me/79991234567?text=Хочу%20дизайн" class="btn-book" target="_blank">Записаться</a>
+                </div>
+                <div class="price-card">
+                    <h3>Педикюр + покрытие</h3>
+                    <div class="price">3200 <span>₽</span></div>
+                    <ul>
+                        <li>Аппаратная обработка</li>
+                        <li>Увлажнение и уход</li>
+                        <li>Покрытие гель-лаком</li>
+                        <li>Однотонный цвет</li>
+                    </ul>
+                    <a href="https://wa.me/79991234567?text=Хочу%20на%20педикюр" class="btn-book" target="_blank">Записаться</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- О мастере -->
+    <div class="container" id="about">
+        <section class="about">
+            <div class="about-text">
+                <h2>Привет, я Кристина</h2>
+                <p>Более 5 лет я делаю девушек счастливее и увереннее в себе. Для меня маникюр — это не просто покрытие, а маленький ритуал красоты и релакса.</p>
+                <p>Работаю на качественных материалах (Luxio, Kodi, PNB). Прохожу повышение квалификации каждые полгода, чтобы быть в тренде мировых техник.</p>
+                <p>В моей уютной студии в 5 минутах от м. Таганская вас ждет вкусный кофе, приятная музыка и идеальный сервис.</p>
+                <p style="margin-top: 30px;"><strong>Сертифицированный мастер • Стерильность • Комфорт</strong></p>
+            </div>
+            <div class="about-image">
+                <!-- Второе фото мастера в работе -->
+                <img src="images/about.jpg" alt="Процесс работы" loading="lazy">
+            </div>
+        </section>
+    </div>
+
+    <!-- Футер / Контакты -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Контакты</h3>
+                    <p>📍 Москва, ул. Таганская, 15</p>
+                    <p>📞 +7 (999) 123-45-67</p>
+                    <p>✉️ anna.nails@mail.ru</p>
+                    <div class="social-links">
+                        <a href="https://t.me/yourtelegram" target="_blank">📱</a>
+                        <a href="https://instagram.com" target="_blank">📷</a>
+                        <a href="https://wa.me/79991234567" target="_blank">💬</a>
+                    </div>
+                </div>
+                <div>
+                    <h3>График работы</h3>
+                    <p>ПН - ПТ: 10:00 — 20:00</p>
+                    <p>СБ - ВС: 11:00 — 18:00</p>
+                    <p>Запись за 1-2 дня</p>
+                </div>
+                <div>
+                    <h3>Запись</h3>
+                    <p>Напишите мне в WhatsApp или Telegram, и мы подберем удобное время. Жду вас в гости!</p>
+                    <a href="https://wa.me/79991234567?text=Здравствуйте!%20Запись%20на%20маникюр" class="btn-primary" style="margin-top: 20px;" target="_blank">Написать</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 Кристина Часовских | Nail Artist
+            </div>
+        </div>
+    </footer>
+
+    <!-- Простая проверка на наличие изображений: если картинка не загрузится, будет виден фон -->
+</body>
+</html>
